@@ -1,5 +1,7 @@
 ﻿#include <iostream>
 #include "gf163.h"
+#include "tests.h"
+#include "timemeasure.h"
 #include <string>
 
 using namespace std;
@@ -27,6 +29,9 @@ int main()
     cout << "A^B = " << ToString(Pow(A, B)) << endl;
     cout << "Inverse(A) = " << ToString(Inverse(A)) << endl;
     cout << "Inverse(B) = " << ToString(Inverse(B)) << endl;
+
+    tests();
+    timeMeasure();
 
     return 0;
 }

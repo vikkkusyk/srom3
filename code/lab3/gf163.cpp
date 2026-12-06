@@ -184,7 +184,6 @@ std::string ToString(const gf163Element& a)
     return s;
 }
 
-
 bool FromString(const std::string& s, gf163Element& a)
 {
     if (s.empty() || s.size() > M)
@@ -206,4 +205,19 @@ bool FromString(const std::string& s, gf163Element& a)
     return true;
 }
 
+bool operator==(const gf163Element& a, const gf163Element& b)
+{
+    for (int i = 0; i < 3; i++)
+    {
+        if (a.d[i] != b.d[i])
+            return false;
+    }
+
+    return true;
+}
+
+bool operator!=(const gf163Element& a, const gf163Element& b)
+{
+    return !(a == b);
+}
 
