@@ -1,23 +1,32 @@
 ﻿#include <iostream>
 #include "gf163.h"
+#include <string>
 
 using namespace std;
 
 int main()
 {
-    gf163Element z = zero();
-    gf163Element o = one();
-    gf163Element a = { {8, 0, 0} };
-    gf163Element b = { {9, 0, 0} };
-    gf163Element c = a + b;
-    gf163Element x = { {2, 0, 0} };
-    gf163Element y = { {3, 0, 0} };
-    gf163Element f = x * y;
+    gf163Element A = {};
+    gf163Element B = {};
 
-    cout << "Zero: " << z.d[0] << " " << z.d[1] << " " << z.d[2] << endl;
-    cout << "One: " << o.d[0] << " " << o.d[1] << " " << o.d[2] << endl;
-    cout << "A + B: " << c.d[0] << " " << c.d[1] << " " << c.d[2] << endl;
-    cout << "A * B: " << f.d[0] << " " << f.d[1] << " " << f.d[2] << endl;
+    string aStr = "101101001011010010110100101101001011010010110100101101001011010010110100101101001011010010110100";
+
+    string bStr = "110010101100101011001010110010101100101011001010110010101100101011001010110010101100101011001010";
+
+    FromString(aStr, A);
+    FromString(bStr, B);
+
+    cout << "A = " << ToString(A) << endl;
+    cout << "B = " << ToString(B) << endl;
+
+    cout << "A + B = " << ToString(A + B) << endl;
+    cout << "A * B = " << ToString(A * B) << endl; 
+    cout << "Square(A) = " << ToString(Square(A)) << endl;
+    cout << "Trace(A) = " << Trace(A) << endl;
+    cout << "Trace(B) = " << Trace(B) << endl;
+    cout << "A^B = " << ToString(Pow(A, B)) << endl;
+    cout << "Inverse(A) = " << ToString(Inverse(A)) << endl;
+    cout << "Inverse(B) = " << ToString(Inverse(B)) << endl;
 
     return 0;
 }
