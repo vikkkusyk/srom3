@@ -10,6 +10,11 @@ struct gfNBElement {
     uint64_t d[WORDS];
 };
 
+struct LRow {
+    int count;
+    int cols[2];
+};
+
 gfNBElement zero();
 gfNBElement one();
 
@@ -26,4 +31,14 @@ bool operator!=(const gfNBElement& a, const gfNBElement& b);
 std::string toString(const gfNBElement& a);
 
 bool fromString(const std::string& s, gfNBElement& a);
+
+void initNB();
+
+gfNBElement operator*(const gfNBElement& a, const gfNBElement& b);
+
+gfNBElement pow(const gfNBElement& a, const gfNBElement& n);
+
+bool expFromString(const std::string& s, gfNBElement& n);
+
+gfNBElement inverse(const gfNBElement& a);
 
