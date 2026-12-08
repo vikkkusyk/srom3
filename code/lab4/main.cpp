@@ -1,11 +1,70 @@
 ﻿#include <iostream>
 #include "gf509.h"
+#include "tests.h"
+#include "timemeasure.h"
 #include <string>
 
 using namespace std;
 
+bool checkONB()
+{
+    int M = 509;
+    int P = 2 * M + 1;
+
+    bool prime = true;
+
+    for (int d = 2; d * d <= P; d++)
+    {
+        if (P % d == 0)
+        {
+            prime = false;
+            break;
+        }
+    }
+
+    if (!prime)
+    {
+        cout << "p = " << P << " is not prime.\n";
+        cout << "ONB type 2 does not exist.\n";
+        return false;
+    }
+
+    int k = 1;
+    int x = 2 % P;
+
+    while (x != 1)
+    {
+        x = x * 2 % P;
+        k++;
+    }
+
+    bool a = (k == 2 * M);
+    bool b = (P % 4 == 3) && (k == M);
+
+    cout << "ONB check for m = " << M << ":\n";
+    cout << "  p = 2m + 1 = " << P << ", prime: yes\n";
+    cout << "  ord_p(2) = " << k << ", 2m = " << 2 * M  << ", p mod 4 = " << P % 4 << "\n";
+    cout << "  a) k == 2m: " << (a ? "yes" : "no") << "\n";
+    cout << "  b) p = 3 mod 4 and k == m: " << (b ? "yes" : "no") << "\n";
+
+    bool exists = a || b;
+
+    cout << "ONB type 2 "  << (exists ? "exist" : "does not exist") << "\n\n";
+
+    return exists;
+}
+
 int main()
 {
+    if (!checkONB())
+    {
+        cout << "Operations cannot be performed.\n";
+        return 0;
+    }
+
+    tests();
+    timeMeasure();
+
     gfNBElement A = {};
     gfNBElement B = {};
     gfNBElement N = {};
